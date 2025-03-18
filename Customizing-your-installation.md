@@ -1,4 +1,4 @@
-If you'd like to customize your installation beyond what is normally available in the script, you can set a a variety of parameters using environment variables. Below is a list of available parameters:
+If you'd like to customize your installation beyond what is normally available in the script, you can set a variety of parameters using environment variables. Below is a list of available parameters:
 
 WARNING: Improper use of these features can break the installer. Only set these if you know what you are doing!
 
