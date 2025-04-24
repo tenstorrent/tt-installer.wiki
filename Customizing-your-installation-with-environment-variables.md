@@ -16,7 +16,7 @@ These flags enable or disable specific behaviors of the installer. Set to `0` to
 | `TT_SKIP_INSTALL_KMD` | Skip kernel module driver installation when set to 0 | 1 (install KMD) |
 | `TT_SKIP_INSTALL_HUGEPAGES` | Skip HugePages setup when set to 0 | 1 (setup HugePages) |
 | `TT_SKIP_UPDATE_FIRMWARE` | Skip installing TT-flash and updating firmware when set to 0 | 1 (install TT-flash and update firmware) |
-| `TT_SKIP_INSTALL_PODMAN` | Skip installing Podman to the host system when set to 0.<br>_Warning: Skipping Podman install and attempting to install Metalium will cause the script to fail if Podman is not already installed_ | 1 (install Podman) | 
+| `TT_SKIP_INSTALL_PODMAN` | Skip installing Podman to the host system when set to 0.<br>_Warning: Skipping Podman install and attempting to install Metalium will cause the script to fail if Podman is not already installed!_ | 1 (install Podman) | 
 | `TT_SKIP_INSTALL_METALIUM_CONTAINER` | Skip pulling the Metalium container and creating the wrapper script| 1 (pull the container)  |
 
 ## String Parameters
