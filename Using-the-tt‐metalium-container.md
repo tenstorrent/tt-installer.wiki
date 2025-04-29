@@ -26,4 +26,4 @@ By modifying the wrapper script at `~/.local/bin/tt-metalium`, you can edit the 
 
 ## Why Podman?
 
-Docker is the industry standard for containerized workloads, but it's poorly suited for this use case. Podman is easier to install (it's packaged by all major distributions), it can run without administrator privileges, and it automatically maps UIDs and GIDs between the container and the host system. This means that when you create or edit a file in your home directory from within the container, your host system sees the edit as coming from yourself, which prevents file permissions issues.
+Docker is the industry standard for containerized workloads, but it's poorly suited for this use case. Podman is easier to install (it's packaged by all major distributions), it can run without administrator privileges, and it automatically maps UIDs and GIDs between the container and the host system. This means that when you create or edit a file in your home directory from within the container, the host system attributes the changes to your user, which prevents file permissions issues.
