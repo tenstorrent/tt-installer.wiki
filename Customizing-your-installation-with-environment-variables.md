@@ -28,6 +28,8 @@ These parameters control versions and locations for components of the installati
 | `TT_KMD_VERSION` | Kernel module driver version to install | Latest from GitHub |
 | `TT_FW_VERSION` | Firmware version to install | Latest from GitHub |
 | `TT_SYSTOOLS_VERSION` | System tools version to install | Latest from GitHub |
+| `TT_SMI_VERSION` | tt-smi version to install | Latest from GitHub |
+| `TT_FLASH_VERSION` | tt-flash version to install | Latest from GitHub |
 | `TT_PYTHON_CHOICE` | Python installation method:<br>1 = Use active venv<br>2 = Create new venv<br>3 = Use system python<br>4 = Use pipx (not available on Ubuntu 20.04) | 2 (new venv) |
 | `TT_NEW_VENV_LOCATION` | Location for new Python virtual environment, if TT_PYTHON_CHOICE is 2 | `$XDG_DATA_HOME` or `$HOME/.tenstorrent-venv` |
 | `TT_REBOOT_OPTION` | Reboot behavior:<br>1 = Ask the user<br>2 = Never reboot<br>3 = Always reboot| 1 (Ask the user) |
