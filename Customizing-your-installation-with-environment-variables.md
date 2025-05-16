@@ -23,18 +23,18 @@ These flags enable or disable specific behaviors of the installer. Set to `0` to
 
 These parameters control versions and locations for components of the installation.
 
-| Parameter | Description | Default Value |
-|-----------|-------------|---------------|
-| `TT_KMD_VERSION` | Kernel module driver version to install | Latest from GitHub |
-| `TT_FW_VERSION` | Firmware version to install | Latest from GitHub |
-| `TT_SYSTOOLS_VERSION` | System tools version to install | Latest from GitHub |
-| `TT_SMI_VERSION` | tt-smi version to install | Latest from GitHub |
-| `TT_FLASH_VERSION` | tt-flash version to install | Latest from GitHub |
-| `TT_PYTHON_CHOICE` | Python installation method:<br>1 = Use active venv<br>2 = Create new venv<br>3 = Use system python<br>4 = Use pipx (not available on Ubuntu 20.04) | 2 (new venv) |
-| `TT_NEW_VENV_LOCATION` | Location for new Python virtual environment, if TT_PYTHON_CHOICE is 2 | `$XDG_DATA_HOME` or `$HOME/.tenstorrent-venv` |
-| `TT_REBOOT_OPTION` | Reboot behavior:<br>1 = Ask the user<br>2 = Never reboot<br>3 = Always reboot| 1 (Ask the user) |
-| `TT_METALIUM_IMAGE_URL` | Container registry URL for tt-metalium image | `ghcr.io/tenstorrent/tt-metal/tt-metalium-ubuntu-22.04-release-amd64` |
-| `TT_METALIUM_IMAGE_TAG` | Tag for tt-metalium image | `latest-rc` |
+| Parameter | Description | Default Value | Example Formatting |
+|-----------|-------------|---------------|-------------------|
+| `TT_KMD_VERSION` | Kernel module driver version to install | Latest from GitHub | `1.34` |
+| `TT_FW_VERSION` | Firmware version to install | Latest from GitHub | `18.3.0` |
+| `TT_SYSTOOLS_VERSION` | System tools version to install | Latest from GitHub | `1.3.1` |
+| `TT_SMI_VERSION` | tt-smi version to install | Latest from GitHub | `v3.0.17` or `main` |
+| `TT_FLASH_VERSION` | tt-flash version to install | Latest from GitHub | `v3.3.2` or `main` |
+| `TT_PYTHON_CHOICE` | Python installation method:<br>1 = Use active venv<br>2 = Create new venv<br>3 = Use system python<br>4 = Use pipx (not available on Ubuntu 20.04) | 2 (new venv) | `3` |
+| `TT_NEW_VENV_LOCATION` | Location for new Python virtual environment, if TT_PYTHON_CHOICE is 2 | `$XDG_DATA_HOME` or `$HOME/.tenstorrent-venv` | `/opt/tt-venv` |
+| `TT_REBOOT_OPTION` | Reboot behavior:<br>1 = Ask the user<br>2 = Never reboot<br>3 = Always reboot| 1 (Ask the user) | `2` |
+| `TT_METALIUM_IMAGE_URL` | Container registry URL for tt-metalium image | `ghcr.io/tenstorrent/tt-metal/tt-metalium-ubuntu-22.04-release-amd64` | `registry.example.com/tt-metal/tt-metalium` |
+| `TT_METALIUM_IMAGE_TAG` | Tag for tt-metalium image | `latest-rc` | `latest-rc` or image SHA |
 
 ## Modes
 | Parameter | Description | Default Value |
