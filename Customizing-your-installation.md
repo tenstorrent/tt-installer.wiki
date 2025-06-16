@@ -1,5 +1,3 @@
-# Customizing your installation
-
 tt-installer supports command-line arguments for easy customization.
 
 **WARNING:** Improper use of these features can break the installer. Only set these if you know what you are doing!
