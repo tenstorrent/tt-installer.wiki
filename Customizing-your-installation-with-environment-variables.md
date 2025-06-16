@@ -1,59 +1,127 @@
-If you'd like to customize your installation beyond what is normally available in the script, or just run the script without needing to make choices interactively, you can set a variety of parameters using environment variables. Below is a list of available parameters.
+# Customizing your installation
 
-WARNING: Improper use of these features can break the installer. Only set these if you know what you are doing!
+tt-installer supports command-line arguments for easy customization.
 
-There are three kinds of parameters you can set:
-1. [Boolean Parameters](#boolean-parameters) enable or disable features
-2. [String Parameters](#string-parameters) control versions, choices, or file locations
-3. [Modes](#modes) affect other parameters when activated
+**WARNING:** Improper use of these features can break the installer. Only set these if you know what you are doing!
 
-## Boolean Parameters
+## Quick Reference
 
-These flags enable or disable specific behaviors of the installer. Set to `0` to enable or `1` to disable.
+To see all available options:
+```bash
+./install.sh --help
+```
 
-| Parameter | Description | Default Value |
-|-----------|-------------|---------------|
-| `TT_SKIP_INSTALL_KMD` | Skip kernel module driver installation when set to 0 | 1 (install KMD) |
-| `TT_SKIP_INSTALL_HUGEPAGES` | Skip HugePages setup when set to 0 | 1 (setup HugePages) |
-| `TT_SKIP_UPDATE_FIRMWARE` | Skip installing TT-flash and updating firmware when set to 0 | 1 (install TT-flash and update firmware) |
-| `TT_SKIP_INSTALL_PODMAN` | Skip installing Podman to the host system when set to 0.<br>_Warning: Skipping Podman install and attempting to install Metalium will cause the script to fail if Podman is not already installed!_ | 1 (install Podman) | 
-| `TT_SKIP_INSTALL_METALIUM_CONTAINER` | Skip pulling the Metalium container and creating the wrapper script| 1 (pull the container)  |
+## Argument Categories
 
-## String Parameters
+There are several types of parameters you can set:
+1. [Boolean Arguments](#boolean-arguments) enable or disable features
+2. [String Arguments](#string-arguments) control versions, choices, or file locations
+3. [Mode Arguments](#mode-arguments) affect other parameters when activated
+
+## Boolean Arguments
+
+These flags enable or disable specific behaviors of the installer. Use `--argument-name` to enable or `--no-argument-name` to disable.
+
+| Argument | Description | Default |
+|----------|-------------|---------|
+| `--install-kmd` / `--no-install-kmd` | Kernel-Mode-Driver installation | enabled |
+| `--install-hugepages` / `--no-install-hugepages` | Configure HugePages | enabled |
+| `--install-podman` / `--no-install-podman` | Install Podman | enabled |
+| `--install-metalium-container` / `--no-install-metalium-container` | Download and install Metalium container | enabled |
+| `--update-firmware` / `--no-update-firmware` | Update TT device firmware | enabled |
+
+## String Arguments
 
 These parameters control versions and locations for components of the installation.
 
-| Parameter | Description | Default Value | Example Formatting |
-|-----------|-------------|---------------|-------------------|
-| `TT_KMD_VERSION` | Kernel module driver version to install | Latest from GitHub | `1.34` |
-| `TT_FW_VERSION` | Firmware version to install | Latest from GitHub | `18.3.0` |
-| `TT_SYSTOOLS_VERSION` | System tools version to install | Latest from GitHub | `1.3.1` |
-| `TT_SMI_VERSION` | tt-smi version to install | Latest from GitHub | `v3.0.17` or `main` |
-| `TT_FLASH_VERSION` | tt-flash version to install | Latest from GitHub | `v3.3.2` or `main` |
-| `TT_PYTHON_CHOICE` | Python installation method:<br>1 = Use active venv<br>2 = Create new venv<br>3 = Use system python<br>4 = Use pipx (not available on Ubuntu 20.04) | 2 (new venv) | `3` |
-| `TT_NEW_VENV_LOCATION` | Location for new Python virtual environment, if TT_PYTHON_CHOICE is 2 | `$XDG_DATA_HOME` or `$HOME/.tenstorrent-venv` | `/opt/tt-venv` |
-| `TT_REBOOT_OPTION` | Reboot behavior:<br>1 = Ask the user<br>2 = Never reboot<br>3 = Always reboot| 1 (Ask the user) | `2` |
-| `TT_METALIUM_IMAGE_URL` | Container registry URL for tt-metalium image | `ghcr.io/tenstorrent/tt-metal/tt-metalium-ubuntu-22.04-release-amd64` | `registry.example.com/tt-metal/tt-metalium` |
-| `TT_METALIUM_IMAGE_TAG` | Tag for tt-metalium image | `latest-rc` | `latest-rc` or image SHA |
+| Argument | Description | Default Value | Example |
+|----------|-------------|---------------|---------|
+| `--python-choice` | Python setup strategy: `active-venv`, `new-venv`, `system-python`, `pipx` | `new-venv` | `--python-choice=system-python` |
+| `--reboot-option` | Reboot policy after install: `ask`, `never`, `always` | `ask` | `--reboot-option=always` |
+| `--new-venv-location` | Path for new Python virtual environment | `$HOME/.tenstorrent-venv` | `--new-venv-location=/opt/tt-venv` |
 
-## Modes
-| Parameter | Description | Default Value |
-|-----------|-------------|---------------|
-| `TT_MODE_NON_INTERACTIVE` | Enable non-interactive mode (do not prompt user) | 1 (interactive) |
-| `TT_MODE_CONTAINER` | Enable container mode (skip both KMD and HugePages) | 1 (disabled) |
+### Version Arguments
+
+| Argument | Description | Default | Example |
+|----------|-------------|---------|---------|
+| `--kmd-version` | Specific version of TT-KMD to install | Latest from GitHub | `--kmd-version=1.34` |
+| `--fw-version` | Specific version of firmware to install | Latest from GitHub | `--fw-version=18.3.0` |
+| `--systools-version` | Specific version of system tools to install | Latest from GitHub | `--systools-version=1.3.1` |
+| `--smi-version` | Specific version of tt-smi to install | Latest from GitHub | `--smi-version=v3.0.17` |
+| `--flash-version` | Specific version of tt-flash to install | Latest from GitHub | `--flash-version=v3.3.2` |
+
+### Metalium Container Arguments
+
+| Argument | Description | Default | Example |
+|----------|-------------|---------|---------|
+| `--metalium-image-url` | Container registry URL for tt-metalium image | `ghcr.io/tenstorrent/tt-metal/tt-metalium-ubuntu-22.04-release-amd64` | `--metalium-image-url=registry.example.com/tt-metal/tt-metalium` |
+| `--metalium-image-tag` | Tag for tt-metalium image | `latest-rc` | `--metalium-image-tag=v1.2.3` |
+| `--podman-metalium-script-dir` | Directory where the helper wrapper will be written | `$HOME/.local/bin` | `--podman-metalium-script-dir=/usr/local/bin` |
+| `--podman-metalium-script-name` | Name of the helper wrapper script | `tt-metalium` | `--podman-metalium-script-name=metalium` |
+
+## Mode Arguments
+
+| Argument | Description | Default |
+|----------|-------------|---------|
+| `--mode-non-interactive` / `--no-mode-non-interactive` | Enable non-interactive mode (no user prompts) | disabled |
+| `--mode-container` / `--no-mode-container` | Enable container mode (skips KMD and HugePages, never reboots) | disabled |
 
 ## Example Usage
-To install without prompting the user, using a new venv at `/home/janet/venv`, and then restart:
+
+### Basic Examples
+
+Install without prompting the user:
 ```bash
-TT_MODE_NON_INTERACTIVE=0 TT_NEW_VENV_LOCATION="/home/janet/venv" TT_REBOOT_OPTION=3 \
-/bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/tenstorrent/tt-installer/refs/heads/main/install.sh)"
+./install.sh --mode-non-interactive
 ```
 
-To install in container mode (skipping KMD and HugePages installation) and install firmware version `80.15.0.0`:
+Install without prompting the user and automatically reboot:
 ```bash
-TT_MODE_CONTAINER=0 TT_FW_VERSION="80.15.0.0" \
-/bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/tenstorrent/tt-installer/refs/heads/main/install.sh)"
+./install.sh --mode-non-interactive --reboot-option=always
 ```
+
+Skip KMD and HugePages installation:
+```bash
+./install.sh --no-install-kmd --no-install-hugepages
+```
+
+### Advanced Examples
+
+Install in container mode (skipping KMD and HugePages installation) and install firmware version `80.15.0.0`:
+```bash
+./install.sh --mode-container --fw-version=80.15.0.0
+```
+
+Install using system Python with specific versions:
+```bash
+./install.sh --python-choice=system-python --kmd-version=1.34 --fw-version=18.3.0
+```
+
+Install without Podman/Metalium and with custom venv location /home/janet/venv:
+```bash
+./install.sh --no-install-podman --no-install-metalium-container --new-venv-location=/home/janet/venv
+```
+
+## Using Environment Variables
+
+While arguments are the preferred way of customizing the installation, you can also use environment variables. If both an environment variable and command-line argument are provided, the environment variable takes precedence.
+
+### Environment Variable Mapping
+
+| Environment Variable | Command-Line Argument | Notes |
+|---------------------|----------------------|-------|
+| `TT_MODE_NON_INTERACTIVE=true` | `--mode-non-interactive` | Use "true", "0", or "on" to enable |
+| `TT_MODE_CONTAINER=true` | `--mode-container` | Use "true", "0", or "on" to enable |
+| `TT_INSTALL_KMD=false` | `--no-install-kmd` | Use "false" or "off" to disable |
+| `TT_INSTALL_HUGEPAGES=false` | `--no-install-hugepages` | Use "false" or "off" to disable |
+| `TT_INSTALL_PODMAN=false` | `--no-install-podman` | Use "false" or "off" to disable |
+| `TT_INSTALL_METALIUM_CONTAINER=false` | `--no-install-metalium-container` | Use "false" or "off" to disable |
+| `TT_UPDATE_FIRMWARE=false` | `--no-update-firmware` | Use "false" or "off" to disable |
+| `TT_PYTHON_CHOICE=system-python` | `--python-choice=system-python` | Direct mapping |
+| `TT_REBOOT_OPTION=always` | `--reboot-option=always` | Direct mapping |
+| `TT_KMD_VERSION=1.34` | `--kmd-version=1.34` | Direct mapping |
+| `TT_FW_VERSION=18.3.0` | `--fw-version=18.3.0` | Direct mapping |
+| `TT_NEW_VENV_LOCATION=/path` | `--new-venv-location=/path` | Direct mapping |
 
 ## Repository URLs
 
