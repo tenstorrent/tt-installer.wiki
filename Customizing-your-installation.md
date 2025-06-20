@@ -3,18 +3,12 @@ tt-installer supports command-line arguments for easy customization.
 **WARNING:** Improper use of these features can break the installer. Only set these if you know what you are doing!
 
 ## Getting Started
-We recommend downloading the script to use arguments:
+You must download the script to use arguments:
 ```bash
 curl -O https://github.com/tenstorrent/tt-installer/releases/latest/download/install.sh
 chmod +x install.sh
 ./install.sh --help
 ```
-
-If you would like to use arguments without downloading the script first (i.e. a "one-liner"), you can do so with some bashisms:
-```bash
-/bin/bash -s -- --help < <(curl -fsSL https://github.com/tenstorrent/tt-installer/releases/latest/download/install.sh)
-```
-Note that the double hyphen is necessary and should prepend your chosen arguments.
 
 ## Quick Reference
 
