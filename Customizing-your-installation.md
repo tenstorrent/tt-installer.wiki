@@ -7,7 +7,7 @@ We recommend downloading the script to use arguments:
 ```bash
 curl -O https://github.com/tenstorrent/tt-installer/releases/latest/download/install.sh
 chmod +x install.sh
-install.sh --help
+./install.sh --help
 ```
 
 If you would like to use arguments without downloading the script first (i.e. a "one-liner"), you can do so with some bashisms:
