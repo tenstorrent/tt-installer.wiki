@@ -34,6 +34,7 @@ These flags enable or disable specific behaviors of the installer. Use `--argume
 | `--install-hugepages` / `--no-install-hugepages` | Configure HugePages | enabled |
 | `--install-podman` / `--no-install-podman` | Install Podman | enabled |
 | `--install-metalium-container` / `--no-install-metalium-container` | Download and install Metalium container | enabled |
+| `--install-metalium-models-container` / `--no-install-metalium-models-container` | Download and install Metalium Models container | enabled |
 | `--update-firmware` / `--no-update-firmware` | Update TT device firmware | enabled |
 
 ## String Arguments
