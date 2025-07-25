@@ -35,7 +35,8 @@ These flags enable or disable specific behaviors of the installer. Use `--argume
 | `--install-podman` / `--no-install-podman` | Install Podman | enabled |
 | `--install-metalium-container` / `--no-install-metalium-container` | Download and install Metalium container | enabled |
 | `--install-metalium-models-container` / `--no-install-metalium-models-container` | Download and install Metalium Models container | enabled |
-| `--update-firmware` / `--no-update-firmware` | Update TT device firmware | enabled |
+| `--install-tt-flash` / `--no-install-tt-flash` | Install tt-flash | enabled |
+| `--install-tt-topology` / `--no-install-tt-topology` | Install tt-topology | enabled |
 
 ## String Arguments
 
@@ -46,6 +47,7 @@ These parameters control versions and locations for components of the installati
 | `--python-choice` | Python setup strategy: `active-venv`, `new-venv`, `system-python`, `pipx` | `new-venv` | `--python-choice=system-python` |
 | `--reboot-option` | Reboot policy after install: `ask`, `never`, `always` | `ask` | `--reboot-option=always` |
 | `--new-venv-location` | Path for new Python virtual environment | `$HOME/.tenstorrent-venv` | `--new-venv-location=/opt/tt-venv` |
+| `--update-firmware` | Update TT device firmware: `on`, `off`, `force` | `on` | `--update-firmware=off` |
 
 ### Version Arguments
 
@@ -56,6 +58,7 @@ These parameters control versions and locations for components of the installati
 | `--systools-version` | Specific version of system tools to install | Latest from GitHub | `--systools-version=1.3.1` |
 | `--smi-version` | Specific version of tt-smi to install | Latest from GitHub | `--smi-version=v3.0.17` |
 | `--flash-version` | Specific version of tt-flash to install | Latest from GitHub | `--flash-version=v3.3.2` |
+| `--topology-version` | Specific version of tt-topology to install | Latest from GitHub | `--flash-version=v1.2.11` |
 
 ### Metalium Container Arguments
 
