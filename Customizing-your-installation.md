@@ -36,6 +36,7 @@ These flags enable or disable specific behaviors of the installer. Use `--argume
 | `--install-metalium-container` / `--no-install-metalium-container` | Download and install Metalium container | enabled |
 | `--install-metalium-models-container` / `--no-install-metalium-models-container` | Download and install Metalium Models container | enabled |
 | `--install-tt-flash` / `--no-install-tt-flash` | Install tt-flash | enabled |
+| `--install-sfpi` / `--no-install-sfpi | Install SFPI | enabled |
 | `--install-tt-topology` / `--no-install-tt-topology` | Install tt-topology | disabled |
 
 ## String Arguments
@@ -59,6 +60,7 @@ These parameters control versions and locations for components of the installati
 | `--smi-version` | Specific version of tt-smi to install | Latest from GitHub | `--smi-version=v3.0.17` |
 | `--flash-version` | Specific version of tt-flash to install | Latest from GitHub | `--flash-version=v3.3.2` |
 | `--topology-version` | Specific version of tt-topology to install | Latest from GitHub | `--flash-version=v1.2.11` |
+| `--sfpi-version` | Specific version of SFPI to install | Latest from GitHub | `--sfpi-version=v6.15.0` |
 
 ### Metalium Container Arguments
 
