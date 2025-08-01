@@ -36,7 +36,7 @@ These flags enable or disable specific behaviors of the installer. Use `--argume
 | `--install-metalium-container` / `--no-install-metalium-container` | Download and install Metalium container | enabled |
 | `--install-metalium-models-container` / `--no-install-metalium-models-container` | Download and install Metalium Models container | enabled |
 | `--install-tt-flash` / `--no-install-tt-flash` | Install tt-flash | enabled |
-| `--install-sfpi` / `--no-install-sfpi | Install SFPI | enabled |
+| `--install-sfpi` / `--no-install-sfpi` | Install SFPI | enabled |
 | `--install-tt-topology` / `--no-install-tt-topology` | Install tt-topology | disabled |
 
 ## String Arguments
