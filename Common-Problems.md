@@ -7,4 +7,6 @@ You have likely been rate limited by the GitHub API, which only allows 60 unauth
 ```bash
 ./install.sh --github-token="your_token_here"
 ```
-To create a fine-grained PAT for your GitHub account, visit [this page](https://github.com/settings/personal-access-tokens). The token requires no permissions beyond read access to public repositories. tt-installer uses the token _only_ for fetching software versions If you're unsure how to use tt-installer with arguments, visit [Getting Started](https://github.com/tenstorrent/tt-installer/wiki/Customizing-your-installation#getting-started).
+To create a fine-grained PAT for your GitHub account, visit [this page](https://github.com/settings/personal-access-tokens). The token requires no permissions beyond read access to public repositories. tt-installer uses the token _only_ for fetching software versions.
+
+ If you're unsure how to use tt-installer with arguments, visit [Getting Started](https://github.com/tenstorrent/tt-installer/wiki/Customizing-your-installation#getting-started).
