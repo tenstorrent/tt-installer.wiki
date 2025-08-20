@@ -4,12 +4,12 @@ A container is the easiest way to install tt-metalium because it has a complex s
 podman run --rm -it \
   --privileged \
   --volume=/dev/hugepages-1G:/dev/hugepages-1G \
-  --volume=\${HOME}:/home/user \
+  --volume=${HOME}:/home/user \
   --device=/dev/tenstorrent:/dev/tenstorrent \
   --workdir=/home/user \
-  --env=DISPLAY=\${DISPLAY} \\
-  --env=HOME=/home/user \\
-  --env=TERM=\${TERM:-xterm-256color} \
+  --env=DISPLAY=${DISPLAY} \
+  --env=HOME=/home/user \
+  --env=TERM=${TERM:-xterm-256color} \
   --network=host \
   --security-opt label=disable \
   --entrypoint /bin/bash \
