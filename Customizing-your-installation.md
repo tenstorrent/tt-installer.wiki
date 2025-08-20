@@ -49,6 +49,7 @@ These parameters control versions and locations for components of the installati
 | `--reboot-option` | Reboot policy after install: `ask`, `never`, `always` | `ask` | `--reboot-option=always` |
 | `--new-venv-location` | Path for new Python virtual environment | `$HOME/.tenstorrent-venv` | `--new-venv-location=/opt/tt-venv` |
 | `--update-firmware` | Update TT device firmware: `on`, `off`, `force` | `on` | `--update-firmware=off` |
+| `--github-token` | Token for GitHub API access (see [Software versions are empty or null](https://github.com/tenstorrent/tt-installer/wiki/Common-Problems#software-versions-are-empty-or-null)) | | `--github-token=github_pat_...` |
 
 ### Version Arguments
 
