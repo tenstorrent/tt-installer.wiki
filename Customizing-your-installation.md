@@ -5,7 +5,7 @@ tt-installer supports command-line arguments for easy customization.
 ## Getting Started
 You must download the script to use arguments:
 ```bash
-curl -O https://github.com/tenstorrent/tt-installer/releases/latest/download/install.sh
+curl -fsSL https://github.com/tenstorrent/tt-installer/releases/latest/download/install.sh -O
 chmod +x install.sh
 ./install.sh --help
 ```
