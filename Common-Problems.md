@@ -23,7 +23,7 @@ If the error occurs only once, there is probably an issue with the repository re
 Please open an issue on this repository with a [verbose debug log](#getting-a-verbose-log) so we can troubleshoot.
 
 ## Using a Personal Access Token
-If you have been ratelimited by the GitHub API, you can either wait or provide a GitHub token to the script to authenticate your request:
+If you have been ratelimited by the GitHub API, you can either wait a few minutes or provide a GitHub token to the script to authenticate your request:
 ```bash
 ./install.sh --github-token="your_token_here"
 ```
