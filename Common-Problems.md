@@ -34,5 +34,5 @@ To create a fine-grained PAT for your GitHub account, visit [this page](https://
 # Getting a verbose log
 By running install.sh with the `--verbose` argument, you can get detailed output from the commands we run. If you open an issue, please submit a verbose log so we can get as much information as possible.
 ```bash
-./install.sh --verbose"
+./install.sh --verbose
 ```
