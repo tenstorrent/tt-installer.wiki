@@ -34,6 +34,7 @@ These flags enable or disable specific behaviors of the installer. Use `--argume
 | `--install-hugepages` / `--no-install-hugepages` | Configure HugePages | enabled |
 | `--install-metalium-container` / `--no-install-metalium-container` | Download and install Metalium container | enabled |
 | `--install-metalium-models-container` / `--no-install-metalium-models-container` | Download and install Metalium Models container | disabled |
+| `--install-forge-container` / `--no-install-forge-container` | Download and install Forge (tt-xla) container | disabled |
 | `--install-tt-flash` / `--no-install-tt-flash` | Install tt-flash | enabled |
 | `--install-tt-smi` / `--no-install-tt-smi` | Install tt-smi | enabled |
 | `--install-sfpi` / `--no-install-sfpi` | Install SFPI | enabled |
@@ -47,12 +48,14 @@ These parameters control versions and locations for components of the installati
 
 | Argument | Description | Default Value | Example |
 |----------|-------------|---------------|---------|
-| `--install-container-runtime` | Container runtime to install: `podman`, `docker`, `no` | `podman` | `--install-container-runtime=docker` |
+| `--install-container-runtime` | Container runtime to install: `podman`, `docker`, `no` | `docker` | `--install-container-runtime=podman` |
 | `--python-choice` | Python setup strategy: `active-venv`, `new-venv`, `system-python`, `pipx` | `new-venv` | `--python-choice=system-python` |
 | `--reboot-option` | Reboot policy after install: `ask`, `never`, `always` | `ask` | `--reboot-option=always` |
 | `--new-venv-location` | Path for new Python virtual environment | `$HOME/.tenstorrent-venv` | `--new-venv-location=/opt/tt-venv` |
 | `--update-firmware` | Update TT device firmware: `on`, `off`, `force` | `on` | `--update-firmware=off` |
 | `--use-uv` / `--no-use-uv` | Use uv instead of pip for Python package installation | disabled | `--use-uv` |
+| `--python-version` | Python version for a new venv (e.g. `3.12`). Requires `--use-uv`, which provisions the interpreter via uv | System default | `--use-uv --python-version=3.12` |
+| `--versions` | Version channel: `release` (pin to the golden versions baked into this installer release), `rolling` (latest of everything), or a path to a `.ttis` file for a full non-interactive import | `rolling` | `--versions=release` |
 | `--github-token` | Token for GitHub API access (see [Software versions are empty or null](https://github.com/tenstorrent/tt-installer/wiki/Common-Problems#software-versions-are-empty-or-null)) | Empty | `--github-token=github_pat_...` |
 
 ### Version Arguments
@@ -75,6 +78,23 @@ These parameters control versions and locations for components of the installati
 | `--metalium-image-tag` | Tag for tt-metalium image | `latest-rc` | `--metalium-image-tag=v1.2.3` |
 | `--metalium-container-script-dir` | Directory where the helper wrapper will be written | `$HOME/.local/bin` | `--metalium-container-script-dir=/usr/local/bin` |
 | `--metalium-container-script-name` | Name of the helper wrapper script | `tt-metalium` | `--metalium-container-script-name=metalium` |
+
+### Forge Container Arguments
+
+These apply when the Forge container is enabled (`--install-forge-container`).
+
+| Argument | Description | Default | Example |
+|----------|-------------|---------|---------|
+| `--forge-image-url` | Container registry URL for the Forge image | `ghcr.io/tenstorrent/tt-xla-slim` | `--forge-image-url=registry.example.com/tt-xla` |
+| `--forge-image-tag` | Tag for the Forge image | `latest` | `--forge-image-tag=v1.2.3` |
+| `--forge-container-script-dir` | Directory where the helper wrapper will be written | `$HOME/.local/bin` | `--forge-container-script-dir=/usr/local/bin` |
+| `--forge-container-script-name` | Name of the helper wrapper script | `tt-forge` | `--forge-container-script-name=forge` |
+
+### Developer / CI Arguments
+
+| Argument | Description | Default | Example |
+|----------|-------------|---------|---------|
+| `--export-schema` | Export the installer's resolved state to a `.ttis` file after installation. Intended for developers and CI; the resulting file can be replayed with `--versions=<path>` | Empty | `--export-schema=state.ttis` |
 
 ## Mode Arguments
 
@@ -115,9 +135,9 @@ Install using system Python with specific versions:
 ./install.sh --python-choice=system-python --kmd-version=1.34 --fw-version=18.3.0
 ```
 
-Install with Docker instead of Podman:
+Install with Podman instead of Docker (Docker is the default):
 ```bash
-./install.sh --install-container-runtime=docker
+./install.sh --install-container-runtime=podman
 ```
 
 Install without container runtime and Metalium:
@@ -128,6 +148,21 @@ Install without container runtime and Metalium:
 Install with custom venv location:
 ```bash
 ./install.sh --new-venv-location=/home/janet/venv
+```
+
+Use a uv-managed venv on a specific Python version:
+```bash
+./install.sh --use-uv --python-version=3.12
+```
+
+Pin component versions to this release's golden baseline:
+```bash
+./install.sh --versions=release
+```
+
+Install the Forge (tt-xla) container alongside Metalium:
+```bash
+./install.sh --install-forge-container
 ```
 
 ## Environment Variables
